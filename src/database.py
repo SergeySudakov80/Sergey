@@ -1,7 +1,8 @@
 from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
-    AsyncAttrs
+    AsyncAttrs,
+    AsyncSession
 )
 from sqlalchemy.orm import DeclarativeBase, declared_attr
 from src.config import settings
@@ -10,7 +11,7 @@ from sqlalchemy import Column, Integer, String, DateTime, func
 DATABASE_URL = settings.get_db_url()
 
 engine = create_async_engine(url=DATABASE_URL)
-async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
+async_session_maker = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
 
 
 class Base(AsyncAttrs, DeclarativeBase):

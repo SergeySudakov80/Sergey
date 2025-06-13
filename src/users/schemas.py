@@ -9,10 +9,10 @@ class Follow(BaseModel):
 
 
 class User(BaseModel):
-    id: int
-    name: str
-    followers: List[Follow]
-    following: List[Follow]
+    id: int = 1
+    name: str = 'Пушкин'
+    followers: List[Follow] = []
+    following: List[Follow] = []
 
 
 class UsersMe(BaseModel):

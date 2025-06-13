@@ -8,6 +8,6 @@ RUN pip install "fastapi[standard]"
 COPY src src/
 COPY static static/
 
-EXPOSE 8000
+EXPOSE 5000
 
-CMD ["fastapi", "run", "src/main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["fastapi", "run", "src/main.py", "--host", "0.0.0.0", "--port", "5000"]

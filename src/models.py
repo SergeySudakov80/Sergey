@@ -30,4 +30,26 @@ class User(Base):
                                                         primaryjoin=followers.c.followed_id == id,
                                                         secondaryjoin=followers.c.follower_id == id,
                                                         back_populates='following',
-                                                  lazy='select')
+                                                            lazy='select')
+
+    tweets: Mapped[List['Tweet']] = relationship('Tweet', backref='user', cascade='all, delete')
+    likes: Mapped[List['Like']] = relationship('Like', backref='user', cascade='all, delete')
+
+
+class Like(Base):
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id', ondelete='CASCADE'))
+    tweets_id: Mapped[int] = mapped_column(Integer, ForeignKey('tweets.id', ondelete='CASCADE'))
+
+
+class Tweet(Base):
+    id: Mapped[int] = mapped_column(primary_key=True)
+    content: Mapped[str] = mapped_column(String(200), nullable=False)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id'))
+    likes: Mapped[List['Like']] = relationship('Like', backref='tweet', cascade='all, delete')
+    images: Mapped['Image'] = relationship('Image', backref='tweet', cascade='all, delete')
+
+
+class Image(Base):
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tweets_id: Mapped[int] = mapped_column(Integer, ForeignKey('tweets.id', ondelete='CASCADE'), nullable=True)
