@@ -15,6 +15,7 @@ followers = Table(
 
 
 class User(Base):
+    __tablename__ = "users"  # Явное указание имени таблицы
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(50), nullable=False)
     api_key: Mapped[str] = mapped_column(String(50), nullable=False)
@@ -37,12 +38,14 @@ class User(Base):
 
 
 class Like(Base):
+    __tablename__ = "likes"  # Явное указание имени таблицы
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id', ondelete='CASCADE'))
     tweets_id: Mapped[int] = mapped_column(Integer, ForeignKey('tweets.id', ondelete='CASCADE'))
 
 
 class Tweet(Base):
+    __tablename__ = "tweets"  # Явное указание имени таблицы
     id: Mapped[int] = mapped_column(primary_key=True)
     content: Mapped[str] = mapped_column(String(200), nullable=False)
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id'))
@@ -51,5 +54,6 @@ class Tweet(Base):
 
 
 class Image(Base):
+    __tablename__ = "images"  # Явное указание имени таблицы
     id: Mapped[int] = mapped_column(primary_key=True)
     tweets_id: Mapped[int] = mapped_column(Integer, ForeignKey('tweets.id', ondelete='CASCADE'), nullable=True)
