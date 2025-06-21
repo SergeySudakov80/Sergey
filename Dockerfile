@@ -1,13 +1,9 @@
-FROM python:3.12-slim
-WORKDIR /home
-COPY requirements.txt src/
-RUN pip install --upgrade pip
-RUN pip install -r src/requirements.txt
-RUN pip install "fastapi[standard]"
+FROM python:3.12.1-slim
+WORKDIR /app
 
-COPY src src/
-COPY static static/
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-EXPOSE 5000
+COPY . .
 
-CMD ["fastapi", "run", "src/main.py", "--host", "0.0.0.0", "--port", "5000"]
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "5000"]
