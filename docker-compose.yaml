@@ -28,9 +28,6 @@ services:
       - ./images:/app/images
     ports:
       - "5000:5000"
-    depends_on:
-      - db
-    env_file: .env
     networks:
       - twitter_network
 
@@ -47,6 +44,10 @@ services:
       - "80:80"
     networks:
       - twitter_network
+
+volumes:
+  postgres_data:
+
 networks:
   twitter_network:
     driver: bridge

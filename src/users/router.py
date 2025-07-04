@@ -17,8 +17,8 @@ async def get_users_me_by_api_key(request: Request, api_key: str = Header(None))
         api_key = request.headers.get('api-key')
 
     async with async_session_maker() as session:
-        query = select(User).where(User.api_key == api_key)\
-            .options(selectinload(User.followers))\
+        query = select(User).where(User.api_key == api_key) \
+            .options(selectinload(User.followers)) \
             .options(selectinload(User.following))
         user = await session.scalar(query)
         if not user:
@@ -42,7 +42,6 @@ async def get_users_me_by_api_key(request: Request, api_key: str = Header(None))
                 'following': following
             }
         }
-
 
 @router.get('/users/{users_id}', summary='Получение информации о пользователе', response_model=UsersMe)
 async def get_user_by_id(users_id: int):
