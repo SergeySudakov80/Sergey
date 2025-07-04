@@ -1,35 +1,31 @@
 services:
   db:
     container_name: db_twitter
-    image: postgres:14
+    image: postgres:17
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: my_super_password
       POSTGRES_DB: db_twitter
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d db_twitter"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
+      PGDATA: /var/lib/postgresql/data/pgdata
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U admin -d db_twitter"]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 10
     ports:
       - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+#    volumes:
+#      - postgres_data:/var/lib/postgresql/data
     networks:
       - twitter_network
 
   app:
     container_name: twitter_app
-    build: .
-    environment:
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_NAME: db_twitter
-      DB_USER: admin
-      DB_PASSWORD: my_super_password
-    depends_on:
-      db:
-        condition: service_healthy
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./images:/app/images
     ports:
       - "5000:5000"
     networks:
@@ -41,6 +37,7 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./static:/usr/share/nginx/html:ro
+      - ./images:/images
     depends_on:
       - app
     ports:

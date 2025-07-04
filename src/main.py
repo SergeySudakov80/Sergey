@@ -4,9 +4,9 @@ from src.users.router import router as router_user
 from src.tweets.router import tweets
 from src.database import create_tables
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Создаем таблицы при старте
     await create_tables()
     yield
 
