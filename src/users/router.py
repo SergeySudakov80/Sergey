@@ -1,13 +1,12 @@
 import random
-from typing import Annotated
 
 from fastapi import APIRouter, Header, Request, HTTPException, status
 from sqlalchemy import select
-from sqlalchemy.orm import joinedload, selectinload
+from sqlalchemy.orm import selectinload
 
 from src.database import async_session_maker
-from src.models import User, followers
-from src.users.schemas import UsersMe, UserGet
+from src.models import User
+from src.users.schemas import UsersMe
 
 router = APIRouter(prefix='/api', tags=['Работа с пользователями'])
 
@@ -22,20 +21,15 @@ async def get_users_me_by_api_key(request: Request, api_key: str = Header(None))
             .options(selectinload(User.followers)) \
             .options(selectinload(User.following))
         user = await session.scalar(query)
-
         if not user:
-            # Генерируем тестовые данные, если пользователь не найден
             fake_user_id = random.randint(100, 999)
-
-
             return {
                 'result': True,
                 'user': {
                     'id': fake_user_id,
-                    'name': "test",
+                    'name': 'test'
                 }
             }
-
         followers = [{'id': user.id, 'name': user.name} for user in user.followers]
         following = [{'id': user.id, 'name': user.name} for user in user.following]
 

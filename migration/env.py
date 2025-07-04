@@ -6,8 +6,6 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-# from src.users.models_user import User, followers
-# from src.tweets.models_tweets import Tweet, Like
 from src.models import *
 from src.database import DATABASE_URL, Base
 

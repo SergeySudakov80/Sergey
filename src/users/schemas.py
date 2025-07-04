@@ -1,6 +1,6 @@
 from typing import List
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
 
 class Follow(BaseModel):
@@ -13,6 +13,11 @@ class User(BaseModel):
     name: str = 'Пушкин'
     followers: List[Follow] = []
     following: List[Follow] = []
+
+
+class UserOut(BaseModel):
+    id: int
+    name: str
 
 
 class UsersMe(BaseModel):
