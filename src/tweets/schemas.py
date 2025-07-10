@@ -1,4 +1,4 @@
-from ctypes import Array
+
 from typing import List, Optional
 
 from pydantic import BaseModel
