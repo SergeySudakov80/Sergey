@@ -7,15 +7,8 @@ services:
       POSTGRES_PASSWORD: my_super_password
       POSTGRES_DB: db_twitter
       PGDATA: /var/lib/postgresql/data/pgdata
-#    healthcheck:
-#      test: ["CMD-SHELL", "pg_isready -U admin -d db_twitter"]
-#      interval: 5s
-#      timeout: 5s
-#      retries: 10
     ports:
       - "5432:5432"
-#    volumes:
-#      - postgres_data:/var/lib/postgresql/data
     networks:
       - twitter_network
 
@@ -26,6 +19,8 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ./images:/app/images
+    depends_on:
+      - db
     ports:
       - "5000:5000"
     networks:
