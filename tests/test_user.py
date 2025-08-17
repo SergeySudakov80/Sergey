@@ -72,7 +72,7 @@ async def test_add_image(client) -> None:
         Тест добавления изображения
     """
     response = await client.post("/api/medias",
-                                 files={"file": ("filename", open('tests/images/cat.jpg', "rb"), "image/jpeg")})
+                                 files={"file": ("filename", open('images/cat.jpg', "rb"), "image/jpeg")})
     image_data = response.json()
     assert response.status_code == HTTPStatus.OK
     assert image_data == {"result": True, "media_id": 2}
