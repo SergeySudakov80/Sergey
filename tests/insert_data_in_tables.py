@@ -1,5 +1,3 @@
-import datetime
-
 from sqlalchemy import insert
 
 from src.models import User, Tweet, Like, Image, followers
